@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas: Crush Talk</title>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--night1:#0b1633;--night2:#1d2b5c;--red:#c4263a;--red2:#8f1527;--gold:#f3c969;--paper:#fbf3e2;--ink:#3a2a22}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 0%,var(--night2),var(--night1) 70%);font-family:'Caveat',cursive;color:var(--ink);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+.hills{position:fixed;left:-10%;right:-10%;bottom:-6vh;height:26vh;background:radial-gradient(ellipse at 30% 100%,#eef3ff 0 55%,transparent 56%),radial-gradient(ellipse at 75% 100%,#dfe8fb 0 50%,transparent 51%)}
+.lights{position:fixed;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-around;pointer-events:none;padding-top:env(safe-area-inset-top,0)}
+.lights i{width:10px;height:14px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:8px;animation:tw 2.4s infinite;box-shadow:0 0 12px 3px currentColor;background:currentColor}
+.lights i:nth-child(4n+1){color:#ff5d6c}.lights i:nth-child(4n+2){color:var(--gold);animation-delay:.6s}.lights i:nth-child(4n+3){color:#6fe0a0;animation-delay:1.2s}.lights i:nth-child(4n){color:#7cb6ff;animation-delay:1.8s}
+@keyframes tw{50%{opacity:.35}}
+.stage{position:fixed;inset:0;display:grid;place-items:center;z-index:3}
+h1{font-family:'Mountains of Christmas',cursive;font-size:clamp(2rem,7vw,3.4rem);color:#fff;text-align:center;text-shadow:0 2px 18px rgba(255,255,255,.3)}
+.intro{position:absolute;top:13vh;width:100%;transition:opacity .6s}
+.intro p{text-align:center;color:#cdd8ff;font-size:1.5rem;margin-top:.3rem}
+.present{position:relative;width:200px;height:210px;cursor:pointer;animation:bob 3s ease-in-out infinite;border:0;background:none;margin-top:8vh}
+.present:focus-visible{outline:3px solid var(--gold);outline-offset:12px;border-radius:12px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.box,.lid{position:absolute;left:0;right:0;background:linear-gradient(90deg,var(--red2),var(--red) 40%,var(--red2))}
+.box{bottom:0;height:150px;border-radius:0 0 8px 8px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.lid{top:12px;height:56px;left:-12px;right:-12px;border-radius:8px;transition:transform .9s cubic-bezier(.3,1.5,.5,1),opacity .6s .5s;transform-origin:left bottom}
+.box::after,.lid::after{content:"";position:absolute;left:50%;width:34px;margin-left:-17px;top:0;bottom:0;background:linear-gradient(90deg,#d9a73f,var(--gold),#d9a73f)}
+.bow{position:absolute;left:50%;top:-34px;width:0;height:0}
+.bow b{position:absolute;width:50px;height:38px;border:9px solid var(--gold);border-radius:60% 40% 60% 40%;top:0}
+.bow b:first-child{left:-52px;transform:rotate(-20deg)}.bow b:nth-child(2){left:2px;transform:scaleX(-1) rotate(-20deg)}
+.bow s{position:absolute;left:-10px;top:14px;width:20px;height:20px;border-radius:50%;background:#e6b44e}
+.glow{position:absolute;left:50%;top:60px;width:10px;height:10px;border-radius:50%;background:#fff6c8;box-shadow:0 0 0 0 #fff6c8;opacity:0}
+.opening .glow{animation:burst 1s .15s ease-out}
+@keyframes burst{0%{opacity:1}100%{opacity:0;box-shadow:0 0 120px 140px rgba(255,236,160,.9)}}
+.opening{animation:shake .45s}
+@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.opening .lid{transform:translate(30px,-150px) rotate(24deg);opacity:0}
+.hint{position:absolute;bottom:-44px;width:100%;text-align:center;color:#cdd8ff;font-size:1.6rem}
+.card{position:absolute;width:min(90vw,440px);max-height:88vh;overflow-y:auto;opacity:0;pointer-events:none;transform:translateY(60px) scale(.9);transition:all .8s cubic-bezier(.2,1.2,.4,1)}
+.card.show{opacity:1;pointer-events:auto;transform:none}
+.letter{background:var(--paper) repeating-linear-gradient(transparent 0 33px,#e3d3b3 33px 34px);padding:28px 26px 22px;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.5);border-top:8px solid var(--red)}
+.letter h2{font-family:'Mountains of Christmas',cursive;color:var(--red2);font-size:2rem;line-height:1.2;margin-bottom:6px}
+.letter p{font-size:1.45rem;line-height:34px;font-weight:500;white-space:pre-line}
+.sign{text-align:right;margin-top:8px;font-weight:700}
+.btn{font:700 1.45rem 'Caveat',cursive;border:0;border-radius:99px;padding:8px 22px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 4px 0 var(--red2);margin:14px 4px 0}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red2)}
+.btn.alt{background:rgba(255,255,255,.14);box-shadow:none;color:#fff}
+.gift,.gamecard{text-align:center;color:#fff}
+.gift h2,.gamecard h2{font-family:'Mountains of Christmas',cursive;font-size:2rem}
+.gamecard p{font-size:1.4rem;color:#d7e0ff}
+#gStatus{font-size:1.5rem;color:var(--gold);min-height:2rem;margin:6px 0}
+#view{width:min(86vw,400px);height:min(86vw,400px);margin:0 auto;touch-action:none;cursor:grab;display:block;max-height:52vh;max-width:52vh}
+.picks{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.picks button{font:700 1.35rem 'Caveat',cursive;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:99px;padding:4px 16px;cursor:pointer}
+.picks button[aria-pressed=true]{background:var(--gold);color:#4a2b10;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(86vw,340px);margin:10px auto}
+.pool{grid-template-columns:repeat(5,1fr)}
+.tile{aspect-ratio:1;font:700 1.9rem 'Caveat',cursive;border:0;border-radius:12px;background:#2c3d7a;color:#fff;cursor:pointer}
+.tile.up{background:var(--paper);color:#222}.tile.ok{background:#2f8f5b;color:#fff}
+.shake{animation:shake .3s}
+.slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.slot{width:34px;height:42px;border-bottom:3px solid var(--gold);color:var(--gold);font-size:2rem;line-height:42px}.gap{width:16px}
+@media (prefers-reduced-motion:reduce){.present,.lights i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="lights" id="lights"></div>
+<div class="hills"></div>
+
+<div class="stage">
+  <div class="intro" id="intro"><h1 id="head"></h1><p id="hello"></p></div>
+  <button class="present" id="present" aria-label="Open the present">
+    <div class="box"></div>
+    <div class="lid"><div class="bow"><b></b><b></b><s></s></div></div>
+    <div class="glow"></div>
+    <div class="hint" id="hint">tap to open</div>
+  </button>
+
+  <section class="card" id="letterCard" aria-label="Your letter">
+    <div class="letter"><h2 id="lTitle"></h2><p id="lBody"></p><p class="sign" id="lSign"></p></div>
+    <div style="text-align:center"><button class="btn" id="toGame">Play a little game</button></div>
+  </section>
+
+  <section class="card gamecard" id="gameCard" aria-label="A little game">
+    <h2 id="gTitle"></h2><p id="gHelp"></p>
+    <div id="gArea"></div>
+    <div id="gStatus" aria-live="polite"></div>
+    <button class="btn" id="gGo" hidden>Open your gift</button>
+    <button class="btn alt" id="gSkip">Skip the game</button>
+  </section>
+
+  <section class="card gift" id="giftCard" aria-label="Your gift">
+    <h2 id="gfTitle"></h2>
+    <canvas id="view"></canvas>
+    <div class="picks" id="picks"></div>
+    <button class="btn alt" id="toLetter">Read the letter again</button>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ✏️ Personalise this gift here */
+const CONFIG={
+  headline:"Merry Christmas!",hello:"I have a little secret for you…",
+  to:"Heyyy kira,",from:"Jonathan <3",
+  message:"Merry Christmas!\n\nWanted to say thank you for the memories y todo, like real thanks, i suck at writing cards or making gifts so i decided to code you a website, since Its one of my best skills.:3\n\nThank you for being a kind person and someone understanding and fun y honestamente real, so much fake shit q ya no se sabe whos real. I hope this Christmas is as special for you and that you dont spend it sad, and that you find that person for you :)\n\nYour gift is a record (ikr q pro). perooo first a tiny game.",
+  gameTitle:"Heart Catcher",gameHelp:"Slide to move the basket. Catch the hearts, dodge the snowflakes.",goal:10,
+  giftTitle:"Your record",startGift:"vinyl",
+  vinylImage:"https://i.pinimg.com/736x/83/a2/e3/83a2e394af20805235e7fb84268d7134.jpg" /* put an image path, URL or data: URI here; it fills the record label */
+};
+const $=id=>document.getElementById(id);
+$('head').textContent=CONFIG.headline;$('hello').textContent=CONFIG.hello;
+$('lTitle').textContent=CONFIG.to;$('lBody').textContent=CONFIG.message;$('lSign').textContent=CONFIG.from;
+$('gTitle').textContent=CONFIG.gameTitle;$('gHelp').textContent=CONFIG.gameHelp;$('gfTitle').textContent=CONFIG.giftTitle;
+$('lights').innerHTML='<i></i>'.repeat(18);
+
+/* snow */
+const sc=$('snow'),sx=sc.getContext('2d');let W,H,flakes=[];
+function rs(){W=sc.width=innerWidth;H=sc.height=innerHeight}
+addEventListener('resize',rs);rs();
+for(let i=0;i<160;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.8+.8,s:Math.random()*.9+.4,p:Math.random()*6.28,a:Math.random()*.5+.4});
+function snow(t){
+  sx.clearRect(0,0,W,H);
+  for(const f of flakes){
+    f.y+=f.s*(f.r/2+.5);f.x+=Math.sin(t/1400+f.p)*.5+.25;
+    if(f.y>H+5){f.y=-5;f.x=Math.random()*W}if(f.x>W+5)f.x=-5;
+    sx.beginPath();sx.arc(f.x,f.y,f.r,0,6.283);sx.fillStyle='rgba(255,255,255,'+f.a+')';sx.fill();
+  }
+}
+
+/* flow: present > letter > game > gift */
+const pr=$('present');let started=0;
+const show=(a,b)=>{a.classList.remove('show');setTimeout(()=>b.classList.add('show'),250)};
+pr.onclick=()=>{
+  pr.classList.add('opening');$('hint').style.opacity=0;$('intro').style.opacity=0;
+  setTimeout(()=>{pr.style.transition='opacity .5s';pr.style.opacity=0;pr.style.pointerEvents='none'},900);
+  setTimeout(()=>$('letterCard').classList.add('show'),1100);
+};
+$('toGame').onclick=()=>{
+  show($('letterCard'),$('gameCard'));
+  if(!started){started=1;startGame($('gArea'),$('gStatus'),()=>{$('gStatus').textContent='You did it! 🎉';$('gGo').hidden=false;$('gSkip').hidden=true})}
+};
+$('gGo').onclick=$('gSkip').onclick=()=>{show($('gameCard'),$('giftCard'));setTimeout(resize3,300)};
+$('toLetter').onclick=()=>show($('giftCard'),$('letterCard'));
+
+/* mini game */
+
+function startGame(area,status,win){
+  const c=document.createElement('canvas');c.width=360;c.height=380;
+  c.style.cssText='width:min(88vw,360px);border-radius:14px;background:rgba(255,255,255,.08);touch-action:none;display:block;margin:0 auto';area.append(c);
+  const x=c.getContext('2d'),GOAL=CONFIG.goal;let px=180,score=0,items=[],t=0,done=0;
+  const mv=e=>{const r=c.getBoundingClientRect();px=(e.clientX-r.left)/r.width*360};
+  c.onpointermove=mv;c.onpointerdown=mv;
+  addEventListener('keydown',e=>{if(e.key==='ArrowLeft')px-=24;if(e.key==='ArrowRight')px+=24});
+  status.textContent='Hearts caught: 0 / '+GOAL;
+  (function f(){
+    if(done)return;t++;
+    if(t%28===0)items.push({x:20+Math.random()*320,y:-20,h:Math.random()>.22,v:2+Math.random()*1.5+score*.12});
+    x.clearRect(0,0,360,380);x.textAlign='center';x.font='34px serif';x.fillText('🧺',px,368);
+    items=items.filter(i=>{
+      i.y+=i.v;x.font='28px serif';x.fillText(i.h?'💖':'❄️',i.x,i.y);
+      if(i.y>335&&i.y<365&&Math.abs(i.x-px)<34){
+        score=i.h?score+1:Math.max(0,score-1);status.textContent='Hearts caught: '+score+' / '+GOAL;return false}
+      return i.y<400});
+    if(score>=GOAL){done=1;win();return}
+    requestAnimationFrame(f);
+  })();
+}
+
+/* 3D gift */
+const cv=$('view'),R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,.1,50);cam.position.set(0,.4,7.2);
+scene.add(new THREE.HemisphereLight(0xdfe8ff,0x553322,.9));
+const dl=new THREE.DirectionalLight(0xfff0d0,.9);dl.position.set(3,5,5);scene.add(dl);
+const pl=new THREE.PointLight(0xff8899,.6,20);pl.position.set(-4,-1,4);scene.add(pl);
+const root=new THREE.Group();scene.add(root);
+const M=(c,sh=40)=>new THREE.MeshPhongMaterial({color:c,shininess:sh});
+function S(g,mat,x,y,z,sx_=1,sy=1,sz=1){const m=new THREE.Mesh(g,mat);m.position.set(x,y,z);m.scale.set(sx_,sy,sz);return m}
+const sph=r=>new THREE.SphereGeometry(r,32,24);
+function heartShape(){
+  const s=new THREE.Shape();
+  s.moveTo(.25,.25);s.bezierCurveTo(.25,.25,.2,0,0,0);s.bezierCurveTo(-.3,0,-.3,.35,-.3,.35);
+  s.bezierCurveTo(-.3,.55,-.15,.77,.25,.95);s.bezierCurveTo(.6,.77,.8,.55,.8,.35);
+  s.bezierCurveTo(.8,.35,.8,0,.5,0);s.bezierCurveTo(.35,0,.25,.25,.25,.25);
+  return s;
+}
+/* rotateZ(PI) turns the heart the right way up (lobes on top, point at the bottom) */
+function heartGeo(depth,bev,k){
+  const g=new THREE.ExtrudeGeometry(heartShape(),{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev*1.4,bevelSegments:8,curveSegments:32});
+  g.rotateZ(Math.PI);g.center();g.scale(k,k,k);return g;
+}
+function sparkles(g){
+  const N=50,pa=new Float32Array(N*3);for(let i=0;i<N*3;i++)pa[i]=(Math.random()-.5)*6;
+  const gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.BufferAttribute(pa,3));
+  const sp=new THREE.Points(gm,new THREE.PointsMaterial({color:0xfff2b0,size:.07,transparent:true}));
+  g.add(sp);g.userData.sp=sp;
+}
+
+function vinyl(){
+  const g=new THREE.Group(),sp=new THREE.Group();g.add(sp);
+  /* grooves */
+  const gc=document.createElement('canvas');gc.width=gc.height=512;const x=gc.getContext('2d');
+  x.fillStyle='#0d0d10';x.fillRect(0,0,512,512);
+  for(let r=95;r<250;r+=1.6){x.strokeStyle='rgba(255,255,255,'+(.025+Math.random()*.07)+')';x.beginPath();x.arc(256,256,r,0,6.283);x.stroke()}
+  [150,190,218].forEach(r=>{x.strokeStyle='rgba(0,0,0,.9)';x.lineWidth=4;x.beginPath();x.arc(256,256,r,0,6.283);x.stroke()});
+  const gt=new THREE.CanvasTexture(gc),gm=new THREE.MeshPhongMaterial({map:gt,shininess:120,specular:0x8888aa});
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(2,2,.07,96),[M(0x0d0d10,30),gm,gm]);disc.rotation.x=Math.PI/2;sp.add(disc);
+  /* centre label: your image goes here (CONFIG.vinylImage) */
+  const lc=document.createElement('canvas');lc.width=lc.height=512;const l=lc.getContext('2d'),lt=new THREE.CanvasTexture(lc);let pic=null;
+  const paint=()=>{
+    if(pic){l.save();l.beginPath();l.arc(256,256,256,0,6.283);l.clip();const s=Math.max(512/pic.width,512/pic.height);l.drawImage(pic,256-pic.width*s/2,256-pic.height*s/2,pic.width*s,pic.height*s);l.restore()}
+    else{l.fillStyle='#c4263a';l.fillRect(0,0,512,512);l.strokeStyle='#f3c969';l.lineWidth=6;l.beginPath();l.arc(256,256,232,0,6.283);l.stroke();
+      l.fillStyle='#fff';l.textAlign='center';l.font='700 80px "Mountains of Christmas",cursive';l.fillText('Merry',256,235);l.fillText('Christmas',256,325);l.font='54px serif';l.fillText('♥',256,400)}
+    lt.needsUpdate=true};
+  paint();document.fonts.load('700 80px "Mountains of Christmas"').then(paint);
+  if(CONFIG.vinylImage){
+    const im=new Image();im.crossOrigin='anonymous';
+    im.onload=()=>{try{const t=document.createElement('canvas');t.width=t.height=2;const c=t.getContext('2d');c.drawImage(im,0,0,2,2);c.getImageData(0,0,1,1);pic=im;paint()}
+      catch(e){console.warn('Vinyl image blocked by the browser. Use a data: URI, or open the page over http.',e)}};
+    im.src=CONFIG.vinylImage;
+  }
+  const lm=new THREE.MeshPhongMaterial({map:lt,shininess:30});
+  const f=new THREE.Mesh(new THREE.CircleGeometry(.74,64),lm);f.position.z=.037;sp.add(f);
+  const k=new THREE.Mesh(new THREE.CircleGeometry(.74,64),lm);k.position.z=-.037;k.rotation.y=Math.PI;sp.add(k);
+  const gold=new THREE.MeshPhongMaterial({color:0xe8b64a,shininess:150});
+  for(const z of[.037,-.037]){const r=new THREE.Mesh(new THREE.TorusGeometry(.75,.022,8,64),gold);r.position.z=z;sp.add(r);
+    const h=new THREE.Mesh(new THREE.CircleGeometry(.07,24),M(0x050505,10));h.position.z=z*1.15;if(z<0)h.rotation.y=Math.PI;sp.add(h)}
+  /* sleeve peeking out behind */
+  const sl=new THREE.Mesh(new THREE.BoxGeometry(4.3,4.3,.05),M(0xf3e6c8,10));sl.position.set(.45,.05,-.32);g.add(sl);
+  const st=new THREE.Mesh(new THREE.BoxGeometry(4.3,.5,.06),M(0xc4263a,20));st.position.set(.45,-1.8,-.31);g.add(st);
+  sparkles(g);
+  g.userData.tick=t=>{sp.rotation.z=-t/1000*2.2};
+  g.rotation.x=-.08;return g;
+}
+const makers={vinyl};
+let cur=null,drag=0,spin=0,auto=true,lx=0;
+function pick(k){
+  if(cur)root.remove(cur);cur=makers[k]();root.add(cur);root.rotation.set(.1,0,0);spin=0;
+  document.querySelectorAll('#picks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+}
+$('picks').onclick=e=>{const k=e.target.dataset.k;if(k)pick(k)};
+cv.onpointerdown=e=>{drag=1;lx=e.clientX;auto=false;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(drag){spin+=(e.clientX-lx)*.01;lx=e.clientX}};
+cv.onpointerup=()=>{drag=0;auto=true};
+function resize3(){const s=cv.clientWidth||300;R.setSize(s,s,false)}
+addEventListener('resize',resize3);
+pick(CONFIG.startGift);
+function loop(t){
+  snow(t);
+  if(cur){if(auto)spin+=.008;root.rotation.y=spin;root.position.y=Math.sin(t/700)*.08;
+    if(cur.userData.sp)cur.userData.sp.material.opacity=.55+.45*Math.sin(t/260);
+    if(cur.userData.tick)cur.userData.tick(t);
+    R.render(scene,cam)}
+  requestAnimationFrame(loop);
+}
+resize3();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
